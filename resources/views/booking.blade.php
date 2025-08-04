@@ -51,63 +51,47 @@
     </style>
   </head>
   <body>
-    <nav
-      class="navbar navbar-expand-lg navbar-dark sticky-top"
-      style="background-color: #006666"
-    >
-      <div class="container">
-        <a class="navbar-brand" href="#">
-          <img
-            src="{{ asset('images/logo.png') }}" 
-            width="50"
-            height="50"
-            class="me-2 rounded-circle"
-            alt="Logo"
-          />
-          Care Link
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-          aria-controls="mainNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div id="mainNav" class="collapse navbar-collapse justify-content-end">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="/">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/log">Login</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/caregiver">Caregivers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/sell">Shop</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/service">Service Area</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/careblog">Careblog</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+    @include('partials.navbar')
 
     <div class="booking-form">
       <div class="text-center mb-4">
         <img src="{{ asset('images/logo.png') }}"  alt="Care Link Logo" width="80" class="mb-2" />
         <h2>Caregiver Booking</h2>
       </div>
-      <form>
+
+      @if (session('success'))
+        <div class="alert alert-success" role="alert">
+          {{ session('success') }}
+        </div>
+      @endif
+
+      @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+          <ul class="mb-0 ps-3">
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
+
+      <form action="/book" method="POST" enctype="multipart/form-data">
+        @csrf
+        <div class="mb-3">
+          <label for="caregiver_id" class="form-label">Select Caregiver</label>
+          <select class="form-select" id="caregiver_id" name="caregiver_id">
+            <option value="">-- Any Available Caregiver --</option>
+            @foreach ($caregivers as $caregiver)
+              <option
+                value="{{ $caregiver->id }}"
+                {{ (string) old('caregiver_id', $selectedCaregiverId) === (string) $caregiver->id ? 'selected' : '' }}
+              >
+                {{ $caregiver->name }} — {{ $caregiver->specialty }} (Rs. {{ number_format($caregiver->rate_per_day) }}/day, {{ $caregiver->service_area }})
+              </option>
+            @endforeach
+          </select>
+        </div>
+
         <div class="mb-3">
           <label for="name" class="form-label">Your Full Name</label>
           <input
@@ -115,6 +99,7 @@
             class="form-control"
             id="name"
             name="name"
+            value="{{ old('name', auth()->user()?->name) }}"
             required
           />
         </div>
@@ -126,6 +111,7 @@
             class="form-control"
             id="email"
             name="email"
+            value="{{ old('email', auth()->user()?->email) }}"
             required
           />
         </div>
@@ -137,6 +123,7 @@
             class="form-control"
             id="phone"
             name="phone"
+            value="{{ old('phone', auth()->user()?->phone) }}"
             required
           />
         </div>
@@ -174,12 +161,12 @@
         </div>
 
         <div class="mb-3">
-          <label for="name" class="form-label">patient Full Name</label>
+          <label for="patient_name" class="form-label">Patient Full Name</label>
           <input
             type="text"
             class="form-control"
-            id="name"
-            name="name"
+            id="patient_name"
+            name="patient_name"
             required
           />
         </div>

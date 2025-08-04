@@ -108,50 +108,7 @@
 
   <body>
    
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-      <div class="container">
-        <a class="navbar-brand" href="#">
-          <img
-            src="{{ asset('images/logo.png') }}"
-            width="50"
-            height="50"
-            class="me-2 rounded-circle"
-            alt="Logo"
-          />
-          Care Link
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div id="mainNav" class="collapse navbar-collapse justify-content-end">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="login.html">Login</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="caregivver.html">Caregivers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="item.html">Shop</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Service Area</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="carebl.html">Careblog</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+    @include('partials.navbar')
 
    
     <main>

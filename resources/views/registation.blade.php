@@ -84,60 +84,31 @@
   </head>
   <body>
   
-    <nav class="navbar navbar-expand-lg sticky-top">
-      <div class="container">
-        <a class="navbar-brand text-light" href="#">
-          <img
-            src="{{ asset('images/logo.png') }}"
-            width="50"
-            height="50"
-            class="me-2 rounded-circle"
-            alt="Logo"
-          />
-          Care Link
-        </a>
-        <button
-          class="navbar-toggler"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div id="mainNav" class="collapse navbar-collapse justify-content-end">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="/">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/log">Login</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/caregiver">Caregivers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/sell">Shop</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/service">Service Area</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/careblog">Careblog</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+    @include('partials.navbar')
 
     <div class="register-card text-center">
       <img src="{{ asset('images/logo.png') }}" alt="Care Link Logo" class="logo" />
       <h3>Create an Account</h3>
 
-      <form>
+      @if ($errors->any())
+        <div class="alert alert-danger text-start" role="alert">
+          <ul class="mb-0 ps-3">
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
+
+      <form action="/regist" method="POST">
+        @csrf
         <div class="mb-3 text-start">
           <label for="name" class="form-label">Full Name</label>
           <input
             type="text"
             id="name"
+            name="name"
+            value="{{ old('name') }}"
             class="form-control"
             placeholder="Your Name"
             required
@@ -149,6 +120,8 @@
           <input
             type="email"
             id="email"
+            name="email"
+            value="{{ old('email') }}"
             class="form-control"
             placeholder="Enter Email"
             required
@@ -160,6 +133,8 @@
           <input
             type="tel"
             id="phone"
+            name="phone"
+            value="{{ old('phone') }}"
             class="form-control"
             placeholder="07XXXXXXXX"
             required
@@ -171,6 +146,7 @@
           <input
             type="password"
             id="password"
+            name="password"
             class="form-control"
             placeholder="Create Password"
             required
@@ -184,6 +160,7 @@
           <input
             type="password"
             id="confirm-password"
+            name="password_confirmation"
             class="form-control"
             placeholder="Confirm Password"
             required

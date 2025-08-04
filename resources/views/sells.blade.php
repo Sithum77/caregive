@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Caregiver Support Items | Care Link</title>
-    <link rel="stylesheet" href="cssc/bootstrap.min.css" />
-    <script src="js/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="{{ asset('cssc/bootstrap.min.css') }}" />
+    <script src="{{ asset('js/bootstrap.bundle.js') }}"></script>
     <style>
       html,
       body {
@@ -29,29 +29,15 @@
         text-align: center;
       }
 
-      .navbar {
-        background-color: #006666;
-      }
-
-      .navbar-nav .nav-link {
-        color: white !important;
-      }
-      .pt {
-        border-radius: 50%;
-      }
-
-      .navbar-nav .nav-link:hover {
-        color: #ffc107 !important;
-      }
-
       .card img {
-        height: 400px;
+        height: 360px;
         object-fit: cover;
       }
 
       .card {
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         transition: transform 0.3s;
+        height: 100%;
       }
 
       .card:hover {
@@ -67,52 +53,7 @@
   </head>
   <body>
     <div class="main-content">
-      <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-        <div class="container">
-          <a class="navbar-brand" href="/">
-            <img
-              src="{{ asset('images/logo.png') }}"
-              width="50"
-              height="50"
-              class="me-2 rounded-circle"
-              alt="Logo"
-            />
-            Care Link
-          </a>
-          <button
-            class="navbar-toggler"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNav"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div
-            id="mainNav"
-            class="collapse navbar-collapse justify-content-end"
-          >
-            <ul class="navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link" href="/">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/log">Login</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/caregiver">Caregivers</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/sell">Shop</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/service">Service Area</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/careblog">Careblog</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
+      @include('partials.navbar')
 
       <div class="header-section">
         <h1>Caregiver Support <span class="text-warning">Shop</span></h1>
@@ -120,64 +61,64 @@
       </div>
 
       <div class="container my-5">
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card">
-              <img src="{{ asset('images/wheel.png') }}" class="card-img-top" alt="Wheelchair" />
-              <div class="card-body">
-                <h5 class="card-title">Wheelchair</h5>
-                <p class="card-text">
-                  Comfortable foldable wheelchair for daily use.
-                </p>
-                <p class="text-success">Rs. 35,000</p>
-                <button
-                  onclick="location.href='cartchair.html'"
-                  class="btn btn-primary w-100"
-                >
-                  Add to Cart
-                </button>
-              </div>
-            </div>
+        @if (session('success'))
+          <div class="alert alert-success alert-dismissible fade show d-flex justify-content-between align-items-center" role="alert">
+            <span>{{ session('success') }}</span>
+            <a href="{{ route('cart.index') }}" class="btn btn-sm btn-success ms-3">View Cart</a>
           </div>
+        @endif
 
-          <div class="col-md-4">
-            <div class="card">
-              <img src="{{ asset('images/walk.png') }}" class="card-img-top" alt="Walker" />
-              <div class="card-body">
-                <h5 class="card-title">Walker</h5>
-                <p class="card-text">
-                  Sturdy metal walker for mobility assistance.
-                </p>
-                <p class="text-success">Rs. 7,500</p>
-                <button
-                  onclick="location.href='cartwalker.html'"
-                  class="btn btn-primary w-100"
-                >
-                  Add to Cart
-                </button>
-              </div>
-            </div>
+        @if (session('error'))
+          <div class="alert alert-danger" role="alert">
+            {{ session('error') }}
           </div>
+        @endif
 
-          <div class="col-md-4">
-            <div class="card">
-              <img src="{{ asset('images/bed.jpg') }}" class="card-img-top" alt="Medical Bed" />
-              <div class="card-body">
-                <h5 class="card-title">Adjustable Medical Bed</h5>
-                <p class="card-text">
-                  Electric adjustable bed for patients at home.
-                </p>
-                <p class="text-success">Rs. 120,000</p>
-                <button
-                  onclick="location.href='cartbed.html'"
-                  class="btn btn-primary w-100"
-                >
-                  Add to Cart
-                </button>
-              </div>
-            </div>
+        @if ($products->isEmpty())
+          <div class="alert alert-info text-center">
+            No medical equipment products are currently available.
           </div>
-        </div>
+        @else
+          <div class="row g-4">
+            @foreach ($products as $product)
+              <div class="col-md-4">
+                <div class="card d-flex flex-column">
+                  <img
+                    src="{{ $product->imageUrl() }}"
+                    class="card-img-top"
+                    alt="{{ $product->name }}"
+                  />
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <h5 class="card-title mb-0">{{ $product->name }}</h5>
+                      @if ($product->stock > 0)
+                        <span class="badge bg-info text-dark">Stock: {{ $product->stock }}</span>
+                      @else
+                        <span class="badge bg-danger">Out of Stock</span>
+                      @endif
+                    </div>
+                    <p class="card-text text-muted flex-grow-1">
+                      {{ $product->description }}
+                    </p>
+                    <p class="text-success fw-bold fs-5 mb-3">
+                      Rs. {{ number_format($product->price) }}
+                    </p>
+                    <form action="{{ route('cart.add', $product) }}" method="POST">
+                      @csrf
+                      <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                        {{ $product->stock < 1 ? 'disabled' : '' }}
+                      >
+                        {{ $product->stock < 1 ? 'Out of Stock' : 'Add to Cart' }}
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            @endforeach
+          </div>
+        @endif
       </div>
     </div>
 

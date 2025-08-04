@@ -96,68 +96,31 @@
   </head>
 
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <img
-            src="{{ asset('images/logo.png') }}"
-            width="50"
-            height="50"
-            class="me-2 rounded-circle"
-            alt="Logo"
-          />
-          Care Link
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-          aria-controls="mainNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="/">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/log">Login</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/caregiver">Caregivers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/sell">Shop</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/service">Service Area</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/careblog">Careblog</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+    @include('partials.navbar')
 
     <div class="login-wrapper">
       <div class="login-card text-center">
         <img src="{{ asset('images/logo.png') }}" alt="Care Link Logo" class="logo" />
         <h3>Welcome Back</h3>
 
-        <form>
+        @if ($errors->any())
+          <div class="alert alert-danger text-start" role="alert">
+            {{ $errors->first() }}
+          </div>
+        @endif
+
+        <form action="/log" method="POST">
+          @csrf
           <div class="mb-3 text-start">
             <label for="email" class="form-label">Email address</label>
             <input
               type="email"
               id="email"
+              name="email"
+              value="{{ old('email') }}"
               class="form-control"
               placeholder="Enter email"
+              required
             />
           </div>
 
@@ -166,8 +129,10 @@
             <input
               type="password"
               id="password"
+              name="password"
               class="form-control"
               placeholder="Enter password"
+              required
             />
           </div>
 

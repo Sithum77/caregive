@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,11 +12,29 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::updateOrCreate(
+            ['email' => 'admin@carelink.com'],
+            [
+                'name' => 'Admin',
+                'role' => 'admin',
+                'phone' => '0762119014',
+                'password' => 'password123',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::updateOrCreate(
+            ['email' => 'user@carelink.com'],
+            [
+                'name' => 'Customer User',
+                'role' => 'customer',
+                'phone' => '0771234567',
+                'password' => 'password123',
+            ]
+        );
+
+        $this->call([
+            CaregiverSeeder::class,
+            ProductSeeder::class,
         ]);
     }
 }

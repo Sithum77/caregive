@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meet Your Caregivers | Care Link</title>
-    <link rel="stylesheet" href="cssc/bootstrap.min.css" />
-    <script src="js/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="{{ asset('cssc/bootstrap.min.css') }}" />
+    <script src="{{ asset('js/bootstrap.bundle.js') }}"></script>
     <style>
       html,
       body {
@@ -22,23 +22,8 @@
         flex: 1;
       }
 
-      .navbar {
-        background-color: #006666;
-      }
-
-      .navbar-nav .nav-link {
-        color: white !important;
-      }
-      .pt {
-        border-radius: 50%;
-      }
-
-      .navbar-nav .nav-link:hover {
-        color: #ffc107 !important;
-      }
-
       .card img {
-        height: 500px;
+        height: 360px;
         object-fit: cover;
         width: 100%;
         display: block;
@@ -69,43 +54,7 @@
     </style>
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-      <div class="container">
-        <a class="navbar-brand" href="/">
-          <img
-            src="{{ asset('images/logo.png') }}"
-            width="50"
-            height="50"
-            class="me-2 rounded-circle"
-            alt="Logo"
-          />
-          Care Link
-        </a>
-        
-        <div id="mainNav" class="collapse navbar-collapse justify-content-end">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="/">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/log">Login</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/caregiver">Caregivers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/sell">Shop</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/service">Service Area</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/careblog">Careblog</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+    @include('partials.navbar')
 
     <div class="header-section">
       <h1>Meet Your <span class="text-warning">Caregivers</span></h1>
@@ -114,386 +63,46 @@
 
     <div class="main-content">
       <div class="container my-5">
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c2.jpg') }}" class="card-img-top" alt="Caregiver 1" />
-              <div class="card-body">
-                <h5 class="card-title">Warni Silva</h5>
-                <p class="card-text">
-                  Certified Nurse Assistant with 5 years of experience in elder
-                  care and companionship.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
+        @if ($caregivers->isEmpty())
+          <div class="alert alert-info text-center">
+            No caregivers are currently listed. Please check back soon.
           </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c1.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Shashi Fernando</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
+        @else
+          <div class="row g-4">
+            @foreach ($caregivers as $caregiver)
+              <div class="col-md-4">
+                <div class="card h-100">
+                  <img
+                    src="{{ $caregiver->imageUrl() }}"
+                    class="card-img-top"
+                    alt="{{ $caregiver->name }}"
+                  />
+                  <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ $caregiver->name }}</h5>
+                    <p class="card-text text-muted mb-2">
+                      {{ $caregiver->specialty }}
+                    </p>
+                    <ul class="list-unstyled small mb-0">
+                      <li><strong>Experience:</strong> {{ $caregiver->experience_years }} years</li>
+                      <li><strong>Service Area:</strong> {{ $caregiver->service_area }}</li>
+                      <li class="text-success fw-semibold mt-1">
+                        Rs. {{ number_format($caregiver->rate_per_day) }} / day
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card-footer text-center bg-white border-top-0 pb-3">
+                    <a
+                      href="{{ route('bookings.create', ['caregiver_id' => $caregiver->id]) }}"
+                      class="btn btn-primary w-100"
+                    >
+                      Book Now
+                    </a>
+                  </div>
+                </div>
               </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
+            @endforeach
           </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c3.jpg') }}" class="card-img-top" alt="Caregiver 3" />
-              <div class="card-body">
-                <h5 class="card-title">Anjala Perera</h5>
-                <p class="card-text">
-                  Trained in dementia and Alzheimer's care. Focuses on building
-                  trust and companionship.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c4.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Dilani Hettiarachchi</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c5.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Nirosha Weerasinghe</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c6.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Sanduni Jayasuriya</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c7.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Ishara Ranasinghe</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c8.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Kumari Dissanayake</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c9.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Thilini Abeysekara</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c10.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Nadeeka Samarasinghe</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c11.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Dinusha Gunawardena</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c12.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Harshini Wickramasinghe</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c7.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Shashi Fernando</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c1.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Ruwani Rathnayake</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c5.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Nilakshi Senanayake</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c4.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Chamari Rodrigo</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c9.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Malsha Jayawardena</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c2.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Hiruni Bandara</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c5.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Pavithra Fonseka</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c1.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Oshadi Ekanayake</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card h-100">
-              <img src="{{ asset('images/c8.jpg') }}" class="card-img-top" alt="Caregiver 2" />
-              <div class="card-body">
-                <h5 class="card-title">Shehani Perera</h5>
-                <p class="card-text">
-                  Experienced in mobility support and daily task assistance.
-                  Friendly and attentive service.
-                </p>
-              </div>
-              <div class="card-footer text-center">
-                <button class="btn btn-primary">
-                  <a class="link-light" href="/book">Booking</a>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          
-        </div>
+        @endif
       </div>
     </div>
 
